@@ -43,6 +43,7 @@
               {{ tsdproxy_container_network }}
           register: tsdproxy_network_deletion_result
           changed_when: tsdproxy_container_network in tsdproxy_network_deletion_result.stdout
+          failed_when: tsdproxy_network_deletion_result.rc != 0 and 'not found' not in tsdproxy_network_deletion_result.stderr
 
     - name: Ensure TSDProxy path does not exist
       ansible.builtin.file:
