@@ -32,13 +32,6 @@
 # TSDProxy reads its configuration from `/config/tsdproxy.yaml` - that is the
 # default value of its `-config` flag, and this role passes no arguments to it.
 # `/config` is where `tsdproxy_config_path` gets mounted.
-#
-# When that file is missing, TSDProxy generates a default one there and runs
-# with it. That generated default is nearly identical to what this role renders,
-# which is why writing the file to `tsdproxy_data_path` (mounted at `/data`)
-# used to look like it worked: TSDProxy quietly ran on its own defaults and
-# every setting this role offers - the Tailscale AuthKey included - had no
-# effect at all.
 - name: Ensure TSDProxy configuration file installed
   ansible.builtin.copy:
     content: "{{ tsdproxy_configuration | to_nice_yaml(indent=2, width=999999) }}"
