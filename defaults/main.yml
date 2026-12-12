@@ -214,6 +214,9 @@ tsdproxy_config_log_level: info
 # Control if container access log is enabled
 tsdproxy_config_proxyaccesslog: true
 
+# Specify the timezone
+tsdproxy_environment_variables_tz: UTC
+
 # Additional environment variables.
 tsdproxy_environment_variables_additional_variables: ""
 
