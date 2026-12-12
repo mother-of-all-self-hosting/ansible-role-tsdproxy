@@ -79,6 +79,10 @@ Currently these testing scenarios are available:
 
 A single TSDProxy instance with one labelled service to discover (but no tailnet to register it with), configured entirely through the role's variables and with every value chosen to be distinguishable from what TSDProxy would pick for itself.
 
+### `default-stale-container`
+
+Tests that TSDProxy is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ## Running
 
 By default it is configured to run the scenarios on Ubuntu 26.04.
