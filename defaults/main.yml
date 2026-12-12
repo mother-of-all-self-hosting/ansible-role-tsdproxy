@@ -20,6 +20,8 @@ tsdproxy_data_path: "{{ tsdproxy_base_path }}/data"
 # renovate: datasource=docker depName=almeidapaulopt/tsdproxy
 tsdproxy_version: 2.3.4
 
+tsdproxy_architecture: amd64
+
 tsdproxy_uid: ""
 tsdproxy_gid: ""
 

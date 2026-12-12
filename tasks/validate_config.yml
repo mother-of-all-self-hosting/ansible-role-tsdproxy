@@ -38,6 +38,13 @@
     - tsdproxy_docker_endpoint
     - tsdproxy_config_tailscale_providers_default_controlurl
 
+- name: Fail if TSDProxy architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ tsdproxy_architecture }}`) which is not currently supported.
+      This TSDProxy role also does not support self-building yet, so it's not possible to make use of it.
+  when: "tsdproxy_architecture not in ['amd64', 'arm32', 'arm64']"
+
 # TSDProxy v2 renamed most of its configuration keys to camelCase (`authkey` ->
 # `authKey`, `targethostname` -> `targetHostname`, `files` -> `lists`, ...) and
 # rejects any key it does not know. A v1 key carried over through
