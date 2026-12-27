@@ -27,6 +27,13 @@
     - { "old": "tsdproxy_tailscale_tags", "new": "tsdproxy_config_tailscale_providers_default_tags" }
     - { "old": "tsdproxy_config_files", "new": "tsdproxy_config_lists (TSDProxy v2 renamed this section and changed the format of its entries, see the README)" }
 
+- name: (Deprecation) Catch and report TSDProxy labels in the old string format
+  ansible.builtin.fail:
+    msg: >-
+      `tsdproxy_container_labels_additional_labels` now require a list of strings.
+      Replace `tsdproxy_container_labels_additional_labels: |` with `tsdproxy_container_labels_additional_labels_custom:` and make each label a list item.
+  when: "tsdproxy_container_labels_additional_labels | default([]) is string"
+
 - name: Fail if required TSDProxy settings not defined
   ansible.builtin.fail:
     msg: >-

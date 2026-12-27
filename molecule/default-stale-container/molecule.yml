@@ -116,8 +116,8 @@ provisioner:
 
         # Written to a separate file (`labels`) and handed to Docker with
         # `--label-file`, so it is checked against the container's real labels.
-        tsdproxy_container_labels_additional_labels: |
-          com.molecule.tsdproxy.marker=hello-from-molecule
+        tsdproxy_container_labels_additional_labels_custom:
+          - com.molecule.tsdproxy.marker=hello-from-molecule
 
         # Written to a separate file (`env`) and handed to Docker with
         # `--env-file`. TSDProxy configures itself from the YAML file, not from
